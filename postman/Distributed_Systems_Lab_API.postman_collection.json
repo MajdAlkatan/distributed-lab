@@ -1,0 +1,348 @@
+{
+  "info": {
+    "_postman_id": "distributed-lab-collection",
+    "name": "Distributed Systems Lab API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Load Balancer",
+      "item": [
+        {
+          "name": "Select Server",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"algorithm\": \"round-robin\",\n  \"key\": \"client-123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/lb/select",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lb", "select"]
+            }
+          }
+        },
+        {
+          "name": "Get Servers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lb/servers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lb", "servers"]
+            }
+          }
+        },
+        {
+          "name": "Reset Load Balancer",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lb/reset",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lb", "reset"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Saga",
+      "item": [
+        {
+          "name": "Start Saga",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user-123\",\n  \"ticketId\": \"ticket-456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/saga/start",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "saga", "start"]
+            }
+          }
+        },
+        {
+          "name": "Get All Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/saga/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "saga", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Get Transaction by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/saga/transaction/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "saga", "transaction", ":id"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sharding",
+      "item": [
+        {
+          "name": "Write Record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"user-123\",\n  \"value\": {\"name\": \"Ahmed\", \"age\": 30},\n  \"shardingType\": \"hash\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/shard/write",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shard", "write"]
+            }
+          }
+        },
+        {
+          "name": "Read Record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/shard/read/:key?shardingType=hash",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shard", "read", ":key"],
+              "query": [
+                {
+                  "key": "shardingType",
+                  "value": "hash"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Shard Distribution",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/shard/distribution",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shard", "distribution"]
+            }
+          }
+        },
+        {
+          "name": "Reset Shards",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/shard/reset",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shard", "reset"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "RabbitMQ",
+      "item": [
+        {
+          "name": "Publish Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": {\n    \"type\": \"test\",\n    \"data\": \"Hello from RabbitMQ\"\n  },\n  \"routingKey\": \"main_routing_key\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rabbitmq/publish",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rabbitmq", "publish"]
+            }
+          }
+        },
+        {
+          "name": "Send to DLX",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": {\n    \"type\": \"failed\",\n    \"data\": \"This message will go to DLX\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rabbitmq/dlx",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rabbitmq", "dlx"]
+            }
+          }
+        },
+        {
+          "name": "Get RabbitMQ Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rabbitmq/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rabbitmq", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "gRPC Gateway",
+      "item": [
+        {
+          "name": "Add (Unary)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"a\": 10,\n  \"b\": 20\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/grpc/add",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "grpc", "add"]
+            }
+          }
+        },
+        {
+          "name": "Fibonacci (Server Streaming)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"n\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/grpc/fibonacci",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "grpc", "fibonacci"]
+            }
+          }
+        },
+        {
+          "name": "Average (Client Streaming)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"values\": [5, 10, 15, 20]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/grpc/average",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "grpc", "average"]
+            }
+          }
+        },
+        {
+          "name": "Chat (Bidirectional)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messages\": [\n    { \"user\": \"Alice\", \"message\": \"Hello\" },\n    { \"user\": \"Bob\", \"message\": \"Hi there\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/grpc/chat",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "grpc", "chat"]
+            }
+          }
+        },
+        {
+          "name": "Get gRPC Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/grpc/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "grpc", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kafka (via internal events, no direct REST)",
+      "item": []
+    }
+  ]
+}

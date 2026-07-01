@@ -1,0 +1,31 @@
+# Node.js
+node_modules/
+dist/
+build/
+.env
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.pid
+
+# Frontend
+frontend/dist/
+frontend/.vite/
+
+# Backend
+backend/dist/
+backend/.env
+
+# Servers
+servers/dist/
+servers/.env

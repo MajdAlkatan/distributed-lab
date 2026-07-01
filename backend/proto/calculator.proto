@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package calculator;
+
+service Calculator {
+  rpc Add (AddRequest) returns (AddResponse);
+  
+  rpc Fibonacci (FibonacciRequest) returns (stream FibonacciResponse);
+  
+  rpc Average (stream AverageRequest) returns (AverageResponse);
+  
+  rpc Chat (stream ChatMessage) returns (stream ChatMessage);
+}
+
+message AddRequest {
+  int32 a = 1;
+  int32 b = 2;
+}
+
+message AddResponse {
+  int32 result = 1;
+}
+
+message FibonacciRequest {
+  int32 n = 1;
+}
+
+message FibonacciResponse {
+  int32 number = 1;
+}
+
+message AverageRequest {
+  int32 value = 1;
+}
+
+message AverageResponse {
+  double average = 1;
+  int32 count = 2;
+}
+
+message ChatMessage {
+  string user = 1;
+  string message = 2;
+  string timestamp = 3;
+}
